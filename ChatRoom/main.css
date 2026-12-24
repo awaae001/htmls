@@ -1,255 +1,290 @@
+/* ChatRoom.js 样式。改配色只需要覆盖下面这些变量；
+   深色取决于页面的 color-scheme，没有声明时保持浅色 */
 :root {
-    --primary-color: rgb(43, 105, 100);
-    --secondary-color: rgb(236, 236, 236);
-    --text-color: rgb(255, 255, 255);
-    --highlight-color: rgb(63, 153, 146);
-    --border-color: rgba(49, 56, 66, 0.193);
-    --avatar-size: 40px;
-    --padding-main: 20px;
-    --radius-main: 10px;
+  --chat-accent: light-dark(rgb(43, 105, 100), rgb(99, 190, 182));
+  --chat-bg: light-dark(#f7f8f8, #1a1f24);
+  --chat-surface: light-dark(#ffffff, #232a31);
+  --chat-text: light-dark(#1f2933, #f2f4f8);
+  --chat-muted: light-dark(#5f6c7b, #a0aec0);
+  --chat-border: light-dark(#dde1e6, #333c46);
+  --chat-border-strong: light-dark(#b4bcc5, #4a5663);
 }
 
-.chatContainer {
-    overflow: hidden;
-    width: 100%;
-    border: 3px solid var(--primary-color);
-    border-radius: 8px;
-    background-color: var(--secondary-color);
+.chat-room,
+.chat-room * {
+  box-sizing: border-box;
 }
 
-.chatBoxTitle {
-    display: flex;
-    justify-content: space-between;
-    background: var(--primary-color);
-    padding: 10px;
-    color: var(--text-color);
-    align-items: center;
-
-    i {
-        padding-top: 4px;
-        font-size: 16px;
-        margin: 0 10px;
-        color: var(--text-color);
-        cursor: pointer;
-    }
-
-    .chatTitleText {
-        flex: 1;
-        font-size: 16px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        color: var(--text-color);
-        cursor: pointer;
-        transition: color 0.3s ease-in-out;
-    }
-
-    .chatTitleText:hover {
-        color: var(--secondary-color);
-    }
+.chat-room a {
+  color: var(--chat-accent);
 }
 
-.chatBox {
-    padding: var(--padding-main) 30px;
-    box-sizing: border-box;
-    background-color: var(--secondary-color);
-    max-height: 900px;
-    overflow: auto;
-
-    @media (max-width: 768px) {
-        padding: var(--padding-main) 10px;
-    }
-
-    @media (max-width: 480px) {
-        padding: var(--padding-main) 5px;
-    }
-
+.chat-room img {
+  max-width: 100%;
 }
 
-.chatItem {
-    display: flex;
-    flex-direction: row;
-    justify-content: flex-start;
-    margin: var(--padding-main) 0;
-
-    .chatAvatar {
-        width: var(--avatar-size);
-        height: var(--avatar-size);
-        border-radius: 50% !important;
-        margin: 5px 10px 0 0 !important;
-    }
-
-    .chatContentWrapper {
-        display: flex;
-        flex-direction: column;
-        width: calc(100% - 110px);
-
-        .chatContent {
-            background: var(--secondary-color);
-            border: 1px solid var(--border-color);
-            padding: 10px;
-            border-radius: 0 var(--radius-main) var(--radius-main) var(--radius-main);
-            width: fit-content;
-            max-width: 100%;
-            word-wrap: break-word;
-            transition: background 0.3s ease-in-out, border 0.3s ease-in-out;
-
-            .chatCall {
-                color: rgb(4, 147, 243);
-                font-weight: bold;
-            }
-        }
-
-        .chatContent:hover {
-            background: var(--primary-color);
-            color: var(--text-color);
-        }
-
-        .chatName {
-            color: var(--primary-color);
-        }
-
-        .chatMedia {
-            max-width: 100%;
-            height: auto;
-            margin-top: 5px;
-            cursor: pointer;
-            transition: transform 0.2s ease-in-out;
-            border-radius: 8px;
-        }
-
-        .chatMedia:hover {
-            transform: scale(1.1);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-        }
-    }
-
-    &.me {
-        flex-direction: row-reverse;
-
-        .chatAvatar {
-            margin: 5px 0 0 10px !important;
-        }
-
-        .chatContentWrapper {
-            align-items: flex-end;
-
-            .chatContent {
-                background: rgb(248, 251, 255);
-                border-radius: var(--radius-main) 0 var(--radius-main) var(--radius-main);
-                transition: none;
-                /* 移除悬停效果 */
-
-                .chatCall {
-                    color: rgb(225, 160, 8);
-                    font-weight: bold;
-                }
-            }
-
-            .chatContent:hover {
-                background: rgb(248, 251, 255);
-                /* 保持原背景色 */
-                color: inherit;
-                /* 保持文本颜色 */
-            }
-
-            .chatName {
-                color: var(--highlight-color);
-            }
-        }
-    }
+.chat-room {
+  position: relative;
+  min-width: 0;
+  margin: 1.5rem 0;
+  background: var(--chat-bg);
+  color: var(--chat-text);
+  font-size: 0.925rem;
+  line-height: 1.6;
 }
 
-/* 链接样式 */
-.chatLink {
-    /* color: var(--primary-color); */
-    text-decoration: underline;
-    transition: color 0.3s ease-in-out, text-decoration 0.3s ease-in-out;
-    color: var(--border-color);
+.chat-room::before,
+.chat-room::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  transition: border-color 0.3s ease;
 }
 
-.chatLink:hover {
-    text-decoration: none;
-    color: var(--highlight-color);
+.chat-room::before {
+  top: 0;
+  right: 0;
+  border-top: 2px solid var(--chat-border-strong);
+  border-right: 2px solid var(--chat-border-strong);
 }
 
-.chatQuoteCard {
-    display: flex;
-    border: 3px solid var(--highlight-color);
-    border-radius: 0 var(--radius-main) var(--radius-main) var(--radius-main);
-    flex-direction: column;
-    align-items: stretch;
-    margin: -12px;
-
-
-    .chatQuoteTetle {
-        background-color: var(--highlight-color);
-        display: flex;
-        justify-content: space-between;
-        color: #fff;
-
-        span {
-            padding-left: 64px;
-        }
-
-        i {
-            margin-top: 2px;
-            margin-left: 2px;
-        }
-
-    }
-
-    .chatMessage {
-        /* margin-left: 8px; */
-        margin: 16px 16px;
-    }
+.chat-room::after {
+  bottom: 0;
+  left: 0;
+  border-bottom: 2px solid var(--chat-border-strong);
+  border-left: 2px solid var(--chat-border-strong);
 }
 
-.chatQuote {
-    display: flex;
-    border: 3px solid var(--highlight-color);
-    border-radius: 0 var(--radius-main) var(--radius-main) var(--radius-main);
-    flex-direction: column;
-    align-items: stretch;
-    margin: 0px -10px -10px;
-
-    .quoteUser {
-        background-color: var(--highlight-color);
-        display: flex;
-        justify-content: space-between;
-        color: #fff;
-
-        span {
-            padding: -16px;
-            font-weight: lighter;
-        }
-
-        i {
-            margin-top: 2px;
-            margin-left: 2px;
-            font-weight: lighter;
-        }
-    }
+.chat-room:hover::before,
+.chat-room:hover::after {
+  border-color: var(--chat-accent);
 }
 
+.chat-room > figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 1rem;
+  padding: 0.7rem 0 0.6rem;
+  border-bottom: 1px dashed var(--chat-border);
+}
 
-.systemNotification {
-    text-align: center ; 
-    /* color: var(--primary-color); */
-    background-color: rgb(161, 161, 161);
-    padding: 1px;
-    margin: 20px auto;
-    max-width: 50%;
-    font-style: italic;
-    font-weight: bold;
-    border: 1px  ;
-    border-radius: var(--radius-main);
+.chat-title {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 
-    .systemContent {
-        /* display: flex; */
-        font-size: 14px;
-        line-height: 1.5;
-        /* text-align: center; */
-    }
+.chat-count {
+  flex-shrink: 0;
+  color: var(--chat-muted);
+  font-size: 0.8rem;
+}
 
+.chat-log {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  max-height: min(70vh, 34rem);
+  padding: 1rem;
+  overflow-y: auto;
+  scrollbar-color: var(--chat-border-strong) transparent;
+  scrollbar-width: thin;
+}
+
+.chat-log:focus-visible {
+  outline: 2px solid var(--chat-accent);
+  outline-offset: -2px;
+}
+
+/* 一个人连续发的一组消息 */
+.chat-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.chat-group-me {
+  flex-direction: row-reverse;
+}
+
+.chat-group-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  min-width: 0;
+  max-width: 82%;
+}
+
+.chat-group-me > .chat-group-body {
+  align-items: flex-end;
+}
+
+.chat-name {
+  color: var(--chat-muted);
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.chat-avatar {
+  position: relative;
+  display: grid;
+  flex: 0 0 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: light-dark(hsl(var(--chat-hue) 45% 88%), hsl(var(--chat-hue) 28% 28%));
+  color: light-dark(hsl(var(--chat-hue) 45% 30%), hsl(var(--chat-hue) 45% 82%));
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.chat-avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.chat-bubble {
+  max-width: 100%;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--chat-border);
+  border-radius: 0.75rem;
+  background: var(--chat-surface);
+  overflow-wrap: anywhere;
+}
+
+/* 每组第一条朝头像的那个角收直 */
+.chat-name + .chat-bubble {
+  border-top-left-radius: 0.2rem;
+}
+
+.chat-group-me .chat-name + .chat-bubble {
+  border-top-left-radius: 0.75rem;
+  border-top-right-radius: 0.2rem;
+}
+
+.chat-group-me > .chat-group-body > .chat-bubble {
+  border-color: color-mix(in srgb, var(--chat-accent) 30%, transparent);
+  background: color-mix(in srgb, var(--chat-accent) 12%, var(--chat-surface));
+}
+
+.chat-image {
+  display: block;
+  max-height: 16rem;
+  border-radius: 0.5rem;
+}
+
+.chat-bubble.chat-bubble-media {
+  padding: 0;
+  overflow: hidden;
+}
+
+.chat-bubble-media .chat-image {
+  border-radius: 0;
+}
+
+.chat-mention {
+  color: var(--chat-accent);
+  font-weight: 600;
+}
+
+.chat-quote {
+  display: block;
+  margin: 0.35rem 0 0.2rem;
+  padding: 0.1rem 0 0.1rem 0.6rem;
+  border-left: 2px solid var(--chat-accent);
+  color: var(--chat-muted);
+  font-size: 0.85rem;
+}
+
+.chat-quote-name {
+  display: block;
+  font-weight: 600;
+}
+
+.chat-notice {
+  justify-self: center;
+  max-width: 90%;
+  color: var(--chat-muted);
+  font-size: 0.8rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* 转发的聊天记录 */
+.chat-forward > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 1.25rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.chat-forward > summary::-webkit-details-marker {
+  display: none;
+}
+
+.chat-forward > summary::after {
+  content: '';
+  grid-area: 1 / 2 / span 2;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 2px solid var(--chat-muted);
+  border-bottom: 2px solid var(--chat-muted);
+  transform: rotate(-45deg);
+  transition: transform 0.2s ease;
+}
+
+.chat-forward[open] > summary::after {
+  transform: rotate(45deg);
+}
+
+.chat-forward-title {
+  font-weight: 600;
+}
+
+.chat-forward-meta {
+  grid-column: 1;
+  color: var(--chat-muted);
+  font-size: 0.8rem;
+}
+
+.chat-forward-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8rem;
+  margin-top: 0.5rem;
+  padding: 0.75rem 0 0.4rem;
+  border-top: 1px dashed var(--chat-border);
+}
+
+/* 左右浮动：后面的正文在旁边绕排，窄屏退回整行 */
+@media (min-width: 768px) {
+  .chat-room-left,
+  .chat-room-right {
+    width: min(48%, 24rem);
+    margin-block: 0.5rem 1rem;
+  }
+
+  .chat-room-left {
+    float: left;
+    margin-right: 1.75rem;
+  }
+
+  .chat-room-right {
+    float: right;
+    margin-left: 1.75rem;
+  }
 }
